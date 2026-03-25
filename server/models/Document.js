@@ -1,0 +1,12 @@
+const mongoose = require('mongoose');
+
+const documentSchema = new mongoose.Schema({
+  _id: { type: String, required: true },
+  title: { type: String, default: 'Untitled Document' },
+  content: { type: String, default: '' },
+  activeUsers: { type: Number, default: 0 },
+  createdAt: { type: Date, default: Date.now },
+  updatedAt: { type: Date, default: Date.now }
+});
+
+module.exports = mongoose.model('Document', documentSchema);
